@@ -1,0 +1,26 @@
+<input type="checkbox" value="html"> html
+<input type="checkbox" value="css"> css
+<input type="checkbox" value="js"> js
+<input type="checkbox" value="php"> php
+
+<p id="text"></p>
+
+
+<script>
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  const text = document.getElementById('text');
+
+  checkboxes.forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+      const selected = [];
+
+      checkboxes.forEach(cb => {
+        if (cb.checked) {
+          selected.push(cb.value);
+        }
+      });
+
+      text.textContent = selected.join(', ');
+    });
+  });
+</script>
